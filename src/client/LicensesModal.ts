@@ -34,9 +34,17 @@ export const LEGAL_DOCUMENTS = [
  */
 @customElement("licenses-modal")
 export class LicensesModal extends BaseModal {
-  protected routerName = "licenses";
+  protected routerName: string | undefined = "licenses";
 
   @state() private openDoc: string | null = null;
+
+  connectedCallback() {
+    super.connectedCallback();
+    // Only the page instance (#page-licenses) owns #modal=licenses. The
+    // in-game overlay (#game-licenses, opened from the in-game settings)
+    // must not touch the URL: a hash change during a match leaves the game.
+    if (!this.inline) this.routerName = undefined;
+  }
   @state() private docText: string | null = null;
   @state() private docError = false;
 

@@ -13,7 +13,6 @@ import {
   ORIGINAL_REPOSITORY_URL,
   sourceUrlFor,
 } from "../SourceCode";
-import { translateText } from "../Utils";
 
 @customElement("page-footer")
 export class Footer extends LitElement {
@@ -118,9 +117,11 @@ export class Footer extends LitElement {
             }
             ${
               gamePortal.isOnGamePortal()
-                ? html`<span class="select-all break-all"
-                    >${translateText("main.source_code")}:
-                    ${sourceUrlFor(deployedCommit())}</span
+                ? html`<span
+                    ><span data-i18n="main.source_code"></span>:
+                    <span class="select-all break-all"
+                      >${sourceUrlFor(deployedCommit())}</span
+                    ></span
                   >`
                 : html`<a
                     href=${sourceUrlFor(deployedCommit())}

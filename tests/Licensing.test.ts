@@ -84,6 +84,21 @@ describe("licensing", () => {
     expect(loading).toContain('translateText("main.copyright")');
   });
 
+  test("the licences page is reachable from the footer, Help and, during a game, the settings", () => {
+    const read = (f: string) => fs.readFileSync(path.join(ROOT, f), "utf8");
+    expect(read("index.html")).toContain('id="page-licenses"');
+    expect(read("index.html")).toContain('id="game-licenses"');
+    expect(read("src/client/components/Footer.ts")).toContain(
+      "data-licenses-link",
+    );
+    expect(read("src/client/HelpModal.ts")).toContain(
+      'showPage?.("page-licenses")',
+    );
+    expect(read("src/client/UserSettingModal.ts")).toContain(
+      "data-settings-licenses",
+    );
+  });
+
   test("NOTICE says what OpenWars is and where its source is", () => {
     const notice = fs.readFileSync(path.join(ROOT, "NOTICE"), "utf8");
     expect(notice).toContain("modified version of OpenFrontIO");

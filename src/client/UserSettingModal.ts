@@ -6,6 +6,7 @@ import {
   resolveKeybindLabel,
   translateText,
 } from "../client/Utils";
+import { whenModalLoaded } from "./LazyModals";
 // This type is erased at runtime; retain the import to register the setting.
 // oxlint-disable-next-line import/no-duplicates -- Required custom-element registration.
 import "./components/baseComponents/setting/SettingKeybind";
@@ -936,7 +937,43 @@ export class UserSettingModal extends BaseModal {
     }
     return html`
       <div class="flex flex-col gap-2 p-4 lg:p-[1.4rem]">${body}</div>
+      ${this.renderLegalLine()}
     `;
+  }
+
+  /**
+   * Copyright and the way to the licences (AGPL section 5(d)), reachable
+   * during a game too, where the homepage footer is hidden.
+   */
+  private renderLegalLine() {
+    return html`<div
+      class="px-4 pb-4 lg:px-[1.4rem] text-[11px] text-white/50 flex flex-wrap items-center gap-x-2 gap-y-1"
+      data-settings-legal
+    >
+      <span>${translateText("main.copyright")}</span>
+      <span>${translateText("main.modified_notice")}</span>
+      <button
+        type="button"
+        class="underline hover:text-white cursor-pointer"
+        data-settings-licenses
+        @click=${() => this.openLicenses()}
+      >
+        ${translateText("main.licenses")}
+      </button>
+    </div>`;
+  }
+
+  private openLicenses(): void {
+    if (this.inline) {
+      window.showPage?.("page-licenses");
+      return;
+    }
+    whenModalLoaded("licenses-modal", () => {
+      const m = document.querySelector("#game-licenses") as {
+        open?: () => void;
+      } | null;
+      m?.open?.();
+    });
   }
 
   protected updated(): void {
