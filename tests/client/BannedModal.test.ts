@@ -141,18 +141,15 @@ describe("banned-modal", () => {
     expect(source).toContain('"banned-modal",');
   });
 
-  it("links the appeal to the OpenFront Discord in a new tab", async () => {
+  it("tells players to appeal to the server's operator, not OpenFront", async () => {
     fireUserMe({
       ban: { category: "other", reason: null, expiresAt: null },
       user: {},
       player: {},
     });
     await el.updateComplete;
-    const link = el.querySelector("a");
-    expect(link?.getAttribute("href")).toBe("https://discord.gg/openfront");
-    expect(link?.getAttribute("target")).toBe("_blank");
-    expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(link?.textContent).toContain("ban_notice.contact_discord");
+    expect(el.querySelector('a[href*="openfront"]')).toBeNull();
+    expect(el.textContent).toContain("ban_notice.appeal_prompt");
   });
 
   it("shows 'permanent' and no reason line for a permanent ban with no reason", async () => {

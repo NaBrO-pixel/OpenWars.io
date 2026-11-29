@@ -392,9 +392,12 @@ describe("NewsBox", () => {
       expect(new Set(ids).size).toBe(ids.length);
     });
 
-    it("contains a tournament entry", () => {
-      const items = getVisibleNewsItems(allItems);
-      expect(items.some((i) => i.type === "tournament")).toBe(true);
+    // OpenWars is not OpenFront: the bundled news must not send players to
+    // OpenFront's community or videos.
+    it("contains no OpenFront community links", () => {
+      const json = JSON.stringify(allItems).toLowerCase();
+      expect(json).not.toContain("discord.gg/openfront");
+      expect(json).not.toContain("youtube.com");
     });
   });
 });

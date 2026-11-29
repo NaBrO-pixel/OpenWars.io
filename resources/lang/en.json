@@ -205,7 +205,7 @@
     "structures": "{count} structures"
   },
   "ban_notice": {
-    "appeal_prompt": "Think this is a mistake or want to appeal?",
+    "appeal_prompt": "To appeal, contact the people who run this OpenWars server.",
     "category": {
       "cheating": "Cheating or unauthorised software",
       "child_safety": "Child-safety violation",
@@ -220,7 +220,6 @@
       "rank_manipulation": "Rank or rating manipulation",
       "teaming": "Teaming or collusion"
     },
-    "contact_discord": "Contact us on Discord",
     "expires_label": "Expires",
     "expires_never": "Never",
     "reason_label": "Reason",
@@ -1906,9 +1905,7 @@
     "ui_playeroverlay_desc": "When you hover over a country, the Player info overlay appears. It shows the player type (Human, Nation, or Tribe), a Nation's attitude toward you (Hostile to Friendly), defending troops, gold, and the number of Warships and buildings they have.",
     "ui_section": "Game UI",
     "ui_wilderness": "Wilderness",
-    "ui_your_team": "Your team:",
-    "video_tutorial": "Video Tutorial",
-    "video_tutorial_title": "OpenWars.io Tutorial"
+    "ui_your_team": "Your team:"
   },
   "host_modal": {
     "anonymous_players": "Anonymous players",
