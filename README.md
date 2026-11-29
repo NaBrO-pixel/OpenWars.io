@@ -1,12 +1,23 @@
 # OpenWars
+
+OpenWars is an independently developed modified version of OpenFrontIO.
+OpenWars contains modifications, additions, and original contributions built upon the OpenFrontIO codebase.
+
+- Original project: https://github.com/openfrontio/OpenFrontIO
+- Modified project: https://github.com/NaBrO-pixel/OpenWars.io
+- Modification date: November 2026
+- License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+OpenWars and its modifications are distributed under AGPL-3.0, subject to the applicable licenses and permissions of incorporated components and assets.
+Original copyright notices and attribution requirements are preserved. OpenWars is not an official OpenFront product.
+
+See [NOTICE](NOTICE).
+
 ## License
 
-OpenWars source code is licensed under the **GNU Affero General Public License v3.0**
+OpenWars source code is licensed under the **GNU Affero General Public License v3.0**. See the [LICENSE](LICENSE) for complete requirements.
 
-Current copyright notices
-# - Footer: "© OpenFront and Contributors"
-# - Loading screen: "© OpenFront and Contributors"
-See the [LICENSE](LICENSE) for complete requirements.
+The original copyright notice, "© OpenFront and Contributors", is shown in the game's footer and on its loading screen.
 
 For asset licensing, see [LICENSE-ASSETS](LICENSE-ASSETS).  
 For license history, see [LICENSING.md](LICENSING.md).

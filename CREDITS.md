@@ -2,8 +2,10 @@
 
 ## Code
 
+OpenWars is an independently developed modified version of [OpenFrontIO](https://github.com/openfrontio/OpenFrontIO), distributed under AGPL-3.0. See [NOTICE](NOTICE).
+
 OpenFront is licensed under AGPL-3.0.  
-See [Contributors](https://github.com/openfrontio/OpenFrontIO/graphs/contributors) for code contributors.
+See [Contributors](https://github.com/openfrontio/OpenFrontIO/graphs/contributors) for code contributors of the original project.
 
 ## Fonts
 
