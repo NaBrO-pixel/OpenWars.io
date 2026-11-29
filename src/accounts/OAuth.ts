@@ -1,18 +1,20 @@
-// Sign-in with Discord and Google: the standard OAuth 2.0 authorization-code
+// Sign-in with Discord: the standard OAuth 2.0 authorization-code
 // flow. The provider sends the player back to /auth/callback/<provider> with a
 // one-time code, which is exchanged here for who they are.
 import type { DiscordUser } from "@openfront/shared/ApiSchemas";
 import { z } from "zod";
 import type { AccountsConfig } from "./Config";
 
-export type ProviderName = "discord" | "google";
+export type ProviderName = "discord";
 
-export type Identity =
-  | { provider: "discord"; id: string; discord: DiscordUser }
-  | { provider: "google"; id: string; email: string };
+export type Identity = {
+  provider: "discord";
+  id: string;
+  discord: DiscordUser;
+};
 
 export function isProvider(name: string): name is ProviderName {
-  return name === "discord" || name === "google";
+  return name === "discord";
 }
 
 export function callbackUrl(config: AccountsConfig, p: ProviderName): string {
@@ -32,14 +34,9 @@ export function authorizeUrl(
     response_type: "code",
     state,
   });
-  if (p === "discord") {
-    params.set("scope", "identify");
-    params.set("prompt", "none");
-    return `${config.oauth.discordAuthorize}?${params}`;
-  }
-  params.set("scope", "openid email");
-  params.set("prompt", "select_account");
-  return `${config.oauth.googleAuthorize}?${params}`;
+  params.set("scope", "identify");
+  params.set("prompt", "none");
+  return `${config.oauth.discordAuthorize}?${params}`;
 }
 
 const TokenResponse = z.object({ access_token: z.string() });
@@ -52,11 +49,6 @@ const DiscordMe = z.object({
   discriminator: z.string().optional(),
 });
 
-const GoogleMe = z.object({
-  sub: z.string(),
-  email: z.string().optional(),
-});
-
 export async function exchangeCode(
   config: AccountsConfig,
   p: ProviderName,
@@ -64,8 +56,7 @@ export async function exchangeCode(
 ): Promise<Identity> {
   const creds = config[p];
   if (creds === null) throw new Error(`${p} sign-in is not configured`);
-  const tokenUrl =
-    p === "discord" ? config.oauth.discordToken : config.oauth.googleToken;
+  const tokenUrl = config.oauth.discordToken;
   const tokenRes = await fetch(tokenUrl, {
     method: "POST",
     headers: {
@@ -85,28 +76,23 @@ export async function exchangeCode(
     throw new Error(`${p} token exchange failed: ${tokenRes.status}`);
   }
   const { access_token } = TokenResponse.parse(await tokenRes.json());
-  const meUrl =
-    p === "discord" ? config.oauth.discordUser : config.oauth.googleUser;
+  const meUrl = config.oauth.discordUser;
   const meRes = await fetch(meUrl, {
     headers: { Authorization: `Bearer ${access_token}` },
     signal: AbortSignal.timeout(10_000),
   });
   if (!meRes.ok) throw new Error(`${p} profile fetch failed: ${meRes.status}`);
   const me: unknown = await meRes.json();
-  if (p === "discord") {
-    const d = DiscordMe.parse(me);
-    return {
-      provider: "discord",
+  const d = DiscordMe.parse(me);
+  return {
+    provider: "discord",
+    id: d.id,
+    discord: {
       id: d.id,
-      discord: {
-        id: d.id,
-        username: d.username,
-        avatar: d.avatar ?? null,
-        global_name: d.global_name ?? null,
-        discriminator: d.discriminator ?? "0",
-      },
-    };
-  }
-  const g = GoogleMe.parse(me);
-  return { provider: "google", id: g.sub, email: g.email ?? "" };
+      username: d.username,
+      avatar: d.avatar ?? null,
+      global_name: d.global_name ?? null,
+      discriminator: d.discriminator ?? "0",
+    },
+  };
 }

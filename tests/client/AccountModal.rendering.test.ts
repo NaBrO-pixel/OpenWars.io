@@ -57,12 +57,7 @@ vi.stubGlobal("localStorage", {
 });
 
 import { AccountModal } from "../../src/client/AccountModal";
-import {
-  discordLogin,
-  googleLogin,
-  linkGoogle,
-  linkSteam,
-} from "../../src/client/Auth";
+import { discordLogin, linkSteam } from "../../src/client/Auth";
 
 function makeUserMe(
   overrides: Partial<UserMeResponse["user"]>,
@@ -162,7 +157,7 @@ describe("AccountModal — rendering", () => {
   //    are negative checks against translation-key literals, which silently
   //    decay into no-ops if a key is ever renamed. Asserting the same key is
   //    present here means a rename breaks this test loudly instead.
-  it("keeps the Google-link CTA for a Discord user (unaffected by the Steam branch)", async () => {
+  it("offers no Google link to a Discord user: OpenWars has no Google sign-in", async () => {
     const userMe = makeUserMe({
       discord: {
         id: "1",
@@ -179,8 +174,8 @@ describe("AccountModal — rendering", () => {
     // Discord takes the first branch of renderLoggedInAs() — no Steam header.
     expect(modal.querySelector("steam-user-header")).toBeNull();
 
-    // The linking CTA a Steam-primary user does NOT get.
-    expect(text).toContain("account_modal.link_google");
+    // OpenWars signs in with Discord only.
+    expect(text).not.toContain("account_modal.link_google");
 
     // Still a logged-in view, not the login-options screen.
     expect(modal.querySelector("currency-display")).toBeTruthy();
@@ -268,7 +263,7 @@ describe("AccountModal — rendering", () => {
 
     // Logged out, so the login options screen is what renders.
     const text = modal.textContent ?? "";
-    expect(text).toContain("main.login_google");
+    expect(text).toContain("main.login_discord");
     expect(text).toContain("account_modal.login_email_exists");
   });
 
@@ -277,7 +272,7 @@ describe("AccountModal — rendering", () => {
     await flushOpen();
 
     const text = modal.textContent ?? "";
-    expect(text).toContain("main.login_google");
+    expect(text).toContain("main.login_discord");
     expect(text).not.toContain("account_modal.login_email_exists");
   });
 
@@ -319,7 +314,7 @@ describe("AccountModal — rendering", () => {
 
       const text = modal.textContent ?? "";
       expect(text).toContain("account_modal.desktop_login_discord");
-      expect(text).toContain("account_modal.desktop_login_google");
+      expect(text).not.toContain("account_modal.desktop_login_google");
       expect(text).toContain("account_modal.desktop_sign_in_desc");
       expect(text).not.toContain("main.login_discord");
       expect(text).not.toContain("main.login_google");
@@ -327,8 +322,6 @@ describe("AccountModal — rendering", () => {
       // Still the same handlers: the routing lives in Auth.ts, not here.
       findButtonByText("account_modal.desktop_login_discord")!.click();
       expect(discordLogin).toHaveBeenCalledTimes(1);
-      findButtonByText("account_modal.desktop_login_google")!.click();
-      expect(googleLogin).toHaveBeenCalledTimes(1);
     });
 
     it("hides Clear Session on Steam, where the ticket restores the session", async () => {
@@ -350,7 +343,7 @@ describe("AccountModal — rendering", () => {
       const text = modal.textContent ?? "";
       expect(text).toContain("main.login_discord");
       expect(text).toContain("account_modal.clear_session");
-      expect(text).toContain("main.login_google");
+      expect(text).not.toContain("main.login_google");
       expect(text).not.toContain("account_modal.desktop_login_discord");
       expect(text).not.toContain("account_modal.desktop_sign_in_desc");
     });
@@ -370,34 +363,6 @@ describe("AccountModal — rendering", () => {
       const text = modal.textContent ?? "";
       expect(text).toContain("account_modal.desktop_login_discord");
       expect(text).not.toContain("main.login_discord");
-    });
-
-    // The Google LINK button (a signed-in Discord/email account attaching
-    // Google) goes to the website on desktop -- see linkGoogle in Auth.ts --
-    // and its caption says so. Matched on the whole caption, since the web
-    // key is a prefix of the desktop one.
-    it("captions the Google link button as opening the website on desktop", async () => {
-      (window as unknown as { openfrontDesktop: unknown }).openfrontDesktop = {
-        steam: {},
-        showLinkGate: vi.fn(async () => undefined),
-      };
-      await setLoggedInUser(
-        makeUserMe({
-          discord: {
-            id: "1",
-            avatar: null,
-            username: "player",
-            global_name: null,
-            discriminator: "0",
-          },
-        }),
-      );
-
-      expect(findButtonByText("account_modal.link_google_on_web")).toBeTruthy();
-      expect(findButtonByText("account_modal.link_google")).toBeUndefined();
-
-      findButtonByText("account_modal.link_google_on_web")!.click();
-      expect(linkGoogle).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -511,7 +476,7 @@ describe("AccountModal — rendering", () => {
   // Pins main.login_steam POSITIVELY. The desktop-shell test above asserts its
   // absence against a translation-key literal, which decays into a no-op if
   // the key is ever renamed; this one breaks loudly instead.
-  it("offers only the sign-in methods OpenWars supports (Discord, Google)", async () => {
+  it("offers only the sign-in method OpenWars supports (Discord)", async () => {
     (modal as unknown as { userMeResponse: unknown }).userMeResponse = null;
     (modal as unknown as { isLoadingUser: boolean }).isLoadingUser = false;
     modal.requestUpdate();
@@ -521,7 +486,7 @@ describe("AccountModal — rendering", () => {
     expect(text).not.toContain("main.login_steam");
     expect(text).not.toContain("account_modal.get_magic_link");
     expect(text).toContain("main.login_discord");
-    expect(text).toContain("main.login_google");
+    expect(text).not.toContain("main.login_google");
   });
 
   // Web sign-in never creates an account, so this is an ordinary outcome and

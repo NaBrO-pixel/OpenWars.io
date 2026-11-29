@@ -17,7 +17,7 @@ async function main() {
   app.listen(config.port, () => {
     console.log(
       `[accounts] listening on :${config.port} as ${config.issuer}` +
-        ` (Discord ${config.discord ? "on" : "off"}, Google ${config.google ? "on" : "off"})`,
+        ` (Discord sign-in ${config.discord ? "on" : "off"})`,
     );
   });
 }

@@ -78,7 +78,6 @@ images/FocusIconWhite.svg
 images/FullscreenIconWhite.svg
 images/GameplayScreenshot.png
 images/GoldCoinIcon.svg
-images/GoogleLogo.svg
 images/GridIconWhite.svg
 images/GuildIconWhite.svg
 images/HighlightIconWhite.svg

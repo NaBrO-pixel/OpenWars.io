@@ -103,8 +103,8 @@ export class AccountsDb {
     );
   }
 
-  userByProvider(provider: "discord" | "google", id: string): UserRow | null {
-    const column = provider === "discord" ? "discord_id" : "google_sub";
+  userByProvider(provider: "discord", id: string): UserRow | null {
+    const column = "discord_id";
     return (
       (this.db.prepare(`SELECT * FROM users WHERE ${column} = ?`).get(id) as
         | UserRow
@@ -116,12 +116,6 @@ export class AccountsDb {
     this.db
       .prepare("UPDATE users SET discord_id = ?, discord_json = ? WHERE id = ?")
       .run(discordId, json, userId);
-  }
-
-  setGoogle(userId: string, sub: string, email: string): void {
-    this.db
-      .prepare("UPDATE users SET google_sub = ?, google_email = ? WHERE id = ?")
-      .run(sub, email, userId);
   }
 
   // --- sessions (the refresh cookie) -------------------------------------

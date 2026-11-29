@@ -9,8 +9,7 @@ import {
   setSearchVisibility,
   type SetVisibilityResult,
 } from "../Api";
-import { clearLocalSession, linkGoogle, sendMagicLink } from "../Auth";
-import { isSteamShell } from "../DesktopShell";
+import { clearLocalSession, sendMagicLink } from "../Auth";
 import { gamePortal } from "../GamePortal";
 import { showInGameAlert } from "../InGameModal";
 import { refreshOwnHiddenLevelBadge } from "../OwnLevelBadge";
@@ -20,7 +19,6 @@ import "./baseComponents/Button";
 import "./DeleteAccountDialog";
 import "./IdentityTokenCard";
 import "./LevelBadge";
-import { googleLinkButton } from "./ui/GoogleLinkButton";
 
 type UserMePlayer = UserMeResponse["player"];
 type UserMeUser = UserMeResponse["user"];
@@ -297,37 +295,11 @@ export class AccountSettingsPanel extends LitElement {
     `;
   }
 
-  // No verified email on the account yet. Offer both ways to attach one:
-  // a magic link to a plain email (the backend associates a not-yet-registered
-  // email with the current session — the "new-association" path), or linking a
-  // Google account.
+  // No verified email on the account yet: offer a magic link to a plain
+  // email (the backend associates a not-yet-registered email with the
+  // current session — the "new-association" path).
   private renderEmailBinding(): TemplateResult {
-    return html`
-      <div class="mt-4 space-y-3">
-        ${this.renderEmailField()}
-        <div class="flex items-center gap-4 py-1">
-          <div class="h-px bg-white/10 flex-1"></div>
-          <span
-            class="text-[10px] uppercase tracking-widest text-white/30 font-bold"
-          >
-            ${translateText("account_modal.or")}
-          </span>
-          <div class="h-px bg-white/10 flex-1"></div>
-        </div>
-        ${
-          this.user?.google
-            ? nothing
-            : googleLinkButton(
-                this.handleLinkGoogle,
-                // The shell sends the player to the website for this (see
-                // linkGoogle in Auth.ts); the caption has to say so.
-                isSteamShell()
-                  ? "account_modal.link_google_on_web"
-                  : "account_modal.link_google",
-              )
-        }
-      </div>
-    `;
+    return html` <div class="mt-4 space-y-3">${this.renderEmailField()}</div> `;
   }
 
   private renderEmailField(): TemplateResult {
@@ -519,15 +491,5 @@ export class AccountSettingsPanel extends LitElement {
           })
         : translateText("account_modal.failed_to_send_recovery_email"),
     );
-  };
-
-  private handleLinkGoogle = async (): Promise<void> => {
-    // On success linkGoogle navigates to Google; the result comes back as a
-    // `link=...` router arg handled by the account modal. A false return means
-    // we couldn't start it.
-    const started = await linkGoogle();
-    if (!started) {
-      await showInGameAlert(translateText("account_modal.link_google_failed"));
-    }
   };
 }

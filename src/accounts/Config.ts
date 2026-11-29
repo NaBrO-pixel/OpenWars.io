@@ -12,18 +12,12 @@ export interface OAuthEndpoints {
   discordAuthorize: string;
   discordToken: string;
   discordUser: string;
-  googleAuthorize: string;
-  googleToken: string;
-  googleUser: string;
 }
 
 export const REAL_OAUTH_ENDPOINTS: OAuthEndpoints = {
   discordAuthorize: "https://discord.com/oauth2/authorize",
   discordToken: "https://discord.com/api/oauth2/token",
   discordUser: "https://discord.com/api/users/@me",
-  googleAuthorize: "https://accounts.google.com/o/oauth2/v2/auth",
-  googleToken: "https://oauth2.googleapis.com/token",
-  googleUser: "https://openidconnect.googleapis.com/v1/userinfo",
 };
 
 export interface AccountsConfig {
@@ -42,7 +36,6 @@ export interface AccountsConfig {
   // Folder for the database and the signing key.
   dataDir: string;
   discord: OAuthProviderConfig | null;
-  google: OAuthProviderConfig | null;
   // Cloudflare Turnstile secret. Unset: joins are not Turnstile-checked.
   turnstileSecret: string | null;
   oauth: OAuthEndpoints;
@@ -81,7 +74,6 @@ export function configFromEnv(
     apiKey,
     dataDir: env.ACCOUNTS_DATA_DIR ?? "data/accounts",
     discord: provider(env.DISCORD_CLIENT_ID, env.DISCORD_CLIENT_SECRET),
-    google: provider(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET),
     turnstileSecret: env.TURNSTILE_SECRET_KEY?.trim() ?? null,
     oauth: REAL_OAUTH_ENDPOINTS,
   };

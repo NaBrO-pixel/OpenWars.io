@@ -1,7 +1,7 @@
 # Hosting OpenWars yourself (free)
 
-This puts the whole game on one server: multiplayer, sign-in with Discord and
-Google, and saved progress (levels, XP, games and wins). Everything here is
+This puts the whole game on one server: multiplayer, sign-in with Discord, and
+saved progress (levels, XP, games and wins). Everything here is
 free.
 
 What runs (`deploy/docker-compose.yml`):
@@ -19,7 +19,7 @@ You need:
 
 1. a server that is always on (step 1),
 2. a free web address pointing at it (step 2),
-3. a Discord app and a Google app for sign-in (steps 4 and 5).
+3. a Discord app for sign-in (step 4).
 
 Replace `openwars.duckdns.org` below with your own address everywhere.
 
@@ -112,20 +112,7 @@ openssl rand -hex 32
 3. Copy the **Client ID** and **Client Secret** (Reset Secret) into
    `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` in `deploy/.env`.
 
-## 5. Google sign-in
-
-1. Open <https://console.cloud.google.com/>, create a project "OpenWars".
-2. **APIs & Services → OAuth consent screen** (Google Auth Platform):
-   External; app name OpenWars; your email as support and developer contact.
-   Under **Audience**, press **Publish app** so anyone can sign in (only the
-   basic "email" and "openid" scopes are used, which need no review).
-3. **Credentials → Create credentials → OAuth client ID** → Web application.
-   Under **Authorized redirect URIs** add
-   `https://api.openwars.duckdns.org/auth/callback/google`.
-4. Copy the client ID and secret into `GOOGLE_CLIENT_ID` and
-   `GOOGLE_CLIENT_SECRET` in `deploy/.env`.
-
-## 6. Start it
+## 5. Start it
 
 ```bash
 cd deploy && GIT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build
@@ -139,7 +126,7 @@ repository first and set `SOURCE_REPOSITORY_URL` in
 code").
 
 The first build takes 10–20 minutes. Then open
-`https://openwars.duckdns.org`: play, and try **Sign in** → Discord or Google.
+`https://openwars.duckdns.org`: play, and try **Sign in** → Discord.
 Caddy may need a minute to get the HTTPS certificates on first start.
 
 See what is happening:
@@ -168,7 +155,7 @@ docker compose logs -f
 ## Good to know
 
 - `deploy/.env` holds your secrets. It is git-ignored; never share it.
-- Without `DISCORD_*` or `GOOGLE_*` set, that sign-in button shows a "not set
+- Without `DISCORD_*` set, the sign-in button shows a "not set
   up" page. Guests still keep progress.
 - Turnstile (Cloudflare's bot check on joins) is off unless you set
   `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
@@ -177,16 +164,16 @@ docker compose logs -f
 - Not included yet: friends, clans, leaderboards, the store, custom
   usernames, prestige.
 - Signing in on a browser that already has a guest account: a new
-  Discord/Google account takes the guest's progress; an account you used
+  Discord account takes the guest's progress; an account you used
   before is simply signed in to (the guest progress stays with the guest).
 
 ## Local development
 
 `npm run dev` starts the accounts service too (on port 8787, data in
-`data/accounts/`), so guest progress works locally. To try Discord or Google
-sign-in locally, set the `DISCORD_*` / `GOOGLE_*` variables and add
-`http://localhost:8787/auth/callback/discord` (or `/google`) as a redirect in
-the provider's settings.
+`data/accounts/`), so guest progress works locally. To try Discord
+sign-in locally, set the `DISCORD_*` variables and add
+`http://localhost:8787/auth/callback/discord` as a redirect in
+the Discord app's settings.
 
 ## Tested setup
 

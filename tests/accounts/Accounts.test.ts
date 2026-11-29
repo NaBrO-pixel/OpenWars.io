@@ -47,7 +47,7 @@ function listen(app: express.Express): Promise<Server> {
 }
 const portOf = (s: Server) => (s.address() as AddressInfo).port;
 
-// A stand-in for Discord's and Google's OAuth servers.
+// A stand-in for Discord's OAuth server.
 function fakeProviders(): express.Express {
   const app = express();
   app.use(express.urlencoded({ extended: false }));
@@ -68,10 +68,6 @@ function fakeProviders(): express.Express {
       discriminator: "0",
     });
   });
-  app.get("/google/me", (req, res) => {
-    const who = String(req.headers.authorization).replace("Bearer at-", "");
-    res.json({ sub: `g-${who}`, email: `${who}@example.com` });
-  });
   return app;
 }
 
@@ -88,16 +84,12 @@ beforeAll(async () => {
     apiKey: API_KEY,
     dataDir: "",
     discord: { clientId: "discord-app", clientSecret: "secret" },
-    google: { clientId: "google-app", clientSecret: "secret" },
     turnstileSecret: null,
     oauth: {
       ...REAL_OAUTH_ENDPOINTS,
       discordAuthorize: `${f}/authorize`,
       discordToken: `${f}/token`,
       discordUser: `${f}/discord/me`,
-      googleAuthorize: `${f}/authorize`,
-      googleToken: `${f}/token`,
-      googleUser: `${f}/google/me`,
     },
   };
   const tokens = await Tokens.load(null, issuer, "localhost");
@@ -141,7 +133,7 @@ class Browser {
     expect(res.status).toBe(200);
     return UserMeResponseSchema.parse(await res.json());
   }
-  async signIn(provider: "discord" | "google", who: string) {
+  async signIn(provider: "discord", who: string) {
     const start = await this.fetch(
       `/auth/login/${provider}?redirect_uri=${encodeURIComponent(PAGE + "/#play")}`,
     );
@@ -266,10 +258,14 @@ describe("accounts service", () => {
     expect((await other.me()).player.publicId).toBe(me.player.publicId);
   });
 
-  it("signs in with Google", async () => {
+  it("has no Google sign-in", async () => {
     const b = new Browser();
-    await b.signIn("google", "bob");
-    expect((await b.me()).user.google?.email).toBe("bob@example.com");
+    await b.jwt();
+    const login = await b.fetch(
+      `/auth/login/google?redirect_uri=${encodeURIComponent(PAGE + "/")}`,
+    );
+    expect(login.status).toBe(404);
+    expect((await b.me()).user.google).toBeUndefined();
   });
 
   it("saves the XP of a finished game once, and reports it", async () => {

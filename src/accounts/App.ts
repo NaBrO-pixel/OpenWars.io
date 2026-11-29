@@ -1,4 +1,4 @@
-// The OpenWars accounts service: sign-in (Discord, Google, and a guest
+// The OpenWars accounts service: sign-in (Discord, and a guest
 // session for everyone else), saved progress, and public profiles. It
 // answers the subset of the accounts API the game's client and server call
 // (getApiBase() / ServerEnv.jwtIssuer()); anything else 404s, which the game
@@ -66,9 +66,6 @@ export function userMeResponse(user: UserRow): UserMeResponse {
     user: {
       ...(user.discord_json !== null && {
         discord: JSON.parse(user.discord_json),
-      }),
-      ...(user.google_email !== null && {
-        google: { email: user.google_email },
       }),
     },
     ban: null,
@@ -263,11 +260,7 @@ export function createApp({ config, db, tokens, log }: AppDeps) {
     const state = randomBytes(24).toString("base64url");
     const url = authorizeUrl(config, provider, state);
     if (url === null) {
-      res
-        .status(503)
-        .send(
-          `${provider === "discord" ? "Discord" : "Google"} sign-in is not set up on this server.`,
-        );
+      res.status(503).send("Discord sign-in is not set up on this server.");
       return;
     }
     db.saveOAuthState(
@@ -318,11 +311,7 @@ export function createApp({ config, db, tokens, log }: AppDeps) {
         guest !== null && providerOf(guest) === undefined
           ? guest
           : db.createUser();
-      if (identity.provider === "discord") {
-        db.setDiscord(user.id, identity.id, JSON.stringify(identity.discord));
-      } else {
-        db.setGoogle(user.id, identity.id, identity.email);
-      }
+      db.setDiscord(user.id, identity.id, JSON.stringify(identity.discord));
       say(`new ${identity.provider} account ${user.public_id}`);
     }
     const oldToken = readCookie(req, COOKIE);

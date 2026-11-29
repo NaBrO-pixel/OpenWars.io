@@ -20,8 +20,6 @@ import {
 } from "./Api";
 import {
   discordLogin,
-  googleLogin,
-  linkGoogle,
   linkSteam,
   logOut,
   reauthAfterPortalChange,
@@ -45,7 +43,6 @@ import "./components/ProfileCard";
 import "./components/ProfileProgression";
 import "./components/RewardsPanel";
 import type { RewardsChangedDetail } from "./components/RewardsPanel";
-import { googleLinkButton } from "./components/ui/GoogleLinkButton";
 import { modalHeader } from "./components/ui/ModalHeader";
 import { steamGlyph, steamLinkButton } from "./components/ui/SteamLinkButton";
 import { desktopLinkGate, isSteamShell } from "./DesktopShell";
@@ -778,8 +775,7 @@ export class AccountModal extends BaseModal {
     if (me?.discord) {
       return html`
         <div class="flex flex-col items-center gap-3 w-full">
-          ${this.renderCurrency()} ${this.renderGoogleLink()}
-          ${this.renderSteamLink()}
+          ${this.renderCurrency()} ${this.renderSteamLink()}
         </div>
       `;
     } else if (me?.google) {
@@ -801,8 +797,7 @@ export class AccountModal extends BaseModal {
               account_name: me.email,
             })}
           </div>
-          ${this.renderCurrency()} ${this.renderGoogleLink()}
-          ${this.renderSteamLink()}
+          ${this.renderCurrency()} ${this.renderSteamLink()}
         </div>
       `;
     } else if (me?.steam) {
@@ -816,44 +811,6 @@ export class AccountModal extends BaseModal {
       `;
     }
     return html``;
-  }
-
-  // Show the Google link state: a confirmation line when a Google account is
-  // already linked, otherwise the button to link one.
-  private renderGoogleLink(): TemplateResult {
-    const google = this.userMeResponse?.user?.google;
-    if (google) {
-      const label = google.email
-        ? translateText("account_modal.linked_to_google_email", {
-            email: google.email,
-          })
-        : translateText("account_modal.linked_to_google");
-      return html`
-        <div class="flex items-center gap-2 text-white/70 text-sm">
-          <img
-            src=${assetUrl("images/GoogleLogo.svg")}
-            alt=${translateText("account_modal.google_alt")}
-            class="w-4 h-4"
-          />
-          <span>${label}</span>
-        </div>
-      `;
-    }
-    return this.renderLinkGoogleButton();
-  }
-
-  // Shown when logged in without a Google identity yet. Lets the user attach
-  // Google to their existing account (we never auto-merge by email).
-  private renderLinkGoogleButton(): TemplateResult {
-    if (this.userMeResponse?.user?.google) return html``;
-    return googleLinkButton(
-      this.handleLinkGoogle,
-      // The shell sends the player to the website for this (see linkGoogle
-      // in Auth.ts); the caption has to say so.
-      isSteamShell()
-        ? "account_modal.link_google_on_web"
-        : "account_modal.link_google",
-    );
   }
 
   // Steam link state (OPE-115): the linked account when there is one,
@@ -1069,27 +1026,7 @@ export class AccountModal extends BaseModal {
               >
             </button>
 
-            <!-- Google Login Button (Google brand guidelines: white surface,
-                 dark text, the multicolor "G" mark) -->
-            <button
-              @click="${this.handleGoogleLogin}"
-              class="w-full px-6 py-4 text-[#1f1f1f] bg-white hover:bg-[#f7f8f8] border border-[#dadce0] rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4285F4] transition-colors duration-200 flex items-center justify-center gap-3 group relative overflow-hidden shadow-lg"
-            >
-              <img
-                src=${assetUrl("images/GoogleLogo.svg")}
-                alt=${translateText("account_modal.google_alt")}
-                class="w-6 h-6 relative z-10"
-              />
-              <span class="font-bold relative z-10 tracking-wide"
-                >${
-                  viaBrowser
-                    ? translateText("account_modal.desktop_login_google")
-                    : translateText("main.login_google")
-                }</span
-              >
-            </button>
-
-            <!-- OpenWars signs in with Discord or Google only (src/accounts). -->
+            <!-- OpenWars signs in with Discord only (src/accounts). -->
           </div>
 
           <!-- Not on Steam: the Steam ticket re-creates the session on reload. -->
@@ -1132,20 +1069,6 @@ export class AccountModal extends BaseModal {
   private handleDiscordLogin() {
     discordLogin();
   }
-
-  private handleGoogleLogin() {
-    void googleLogin();
-  }
-
-  private handleLinkGoogle = async (): Promise<void> => {
-    // On success linkGoogle navigates to Google; the result comes back as a
-    // `link=...` router arg handled by consumeLinkResult. A false return
-    // means we couldn't start it.
-    const started = await linkGoogle();
-    if (!started) {
-      await showInGameAlert(translateText("account_modal.link_google_failed"));
-    }
-  };
 
   // Reads the one-shot `creatorCode=` router arg and strips it from the URL,
   // same idiom as consumeLoginResult above — a refresh or re-open must not
