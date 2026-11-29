@@ -1,0 +1,45 @@
+OpenWars
+OpenWars is an independently developed modified version of OpenFrontIO.
+OpenWars contains modifications, additions, and original contributions built upon the OpenFrontIO codebase.
+
+* Original project: https://github.com/openfrontio/OpenFrontIO
+* Modified project: https://github.com/NaBrO-pixel/OpenWars.io
+* Modification date: November 2026
+* License: GNU Affero General Public License v3.0 (AGPL-3.0)
+
+OpenWars and its modifications are distributed under AGPL-3.0, subject to the applicable licenses and permissions of incorporated components and assets.
+Original copyright notices and attribution requirements are preserved. OpenWars is not an official OpenFront product.
+
+Copyright
+---------
+Portions Copyright (c) 2024 WarFront.io Team.
+Portions Copyright (c) 2024-2026 OpenFront Inc. and Contributors.
+  The notice "© OpenFront and Contributors" is shown in the game's footer and
+  on its loading screen, as the additional terms in LICENSE require.
+Modifications and additions Copyright (c) 2026 OpenWars contributors.
+
+What OpenWars changed (AGPL-3.0 section 5(a))
+---------------------------------------------
+OpenWars is based on OpenFrontIO as of commit
+6630a84117d61c8c95cd2677efd7a9fe6c776a6b (2026-11-22). Every change OpenWars
+made after that commit, with its date and author, is recorded in this
+repository's Git history (`git log 6630a84..HEAD`). In summary, OpenWars:
+renamed the game; replaced OpenFront's proprietary branding, font, music and
+sounds with its own; added the AIR update (aircraft, radar, air defence),
+tanks and the OpenWars 2.0 systems (economy, infrastructure, research,
+diplomacy, intelligence, world events, victory conditions, game modes); added
+a self-hostable accounts service and deployment files; and restyled the
+interface. See docs/OpenWars2.md, docs/AirUpdate.md and docs/Armour.md.
+
+Licences
+--------
+Source code: GNU Affero General Public License v3.0, with the additional terms
+at the end of LICENSE. See LICENSING.md.
+Assets: see LICENSE-ASSETS and CREDITS.md.
+Third-party software: see THIRD_PARTY_NOTICES.md.
+
+Source code
+-----------
+Anyone using OpenWars over a network can get its source code from
+https://github.com/NaBrO-pixel/OpenWars.io (the game links to the exact
+revision it runs). See LICENSING.md, "Getting the source code".

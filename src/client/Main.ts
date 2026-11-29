@@ -605,6 +605,10 @@ class Client {
       tag: "troubleshooting-modal",
       pageId: "page-troubleshooting",
     });
+    modalRouter.register("licenses", {
+      tag: "licenses-modal",
+      pageId: "page-licenses",
+    });
     modalRouter.register("inventory", {
       tag: "inventory-modal",
       pageId: "page-inventory",

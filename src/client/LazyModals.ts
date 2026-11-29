@@ -22,6 +22,7 @@ const modules: Record<string, () => Promise<unknown>> = {
   "inventory-modal": () => import("./InventoryModal"),
   "join-lobby-modal": () => import("./JoinLobbyModal"),
   "leaderboard-modal": () => import("./LeaderboardModal"),
+  "licenses-modal": () => import("./LicensesModal"),
   "matchmaking-modal": () => import("./Matchmaking"),
   "news-modal": () => import("./NewsModal"),
   "player-profile-modal": () => import("./PlayerProfileModal"),

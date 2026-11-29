@@ -250,6 +250,18 @@ export class HelpModal extends BaseModal {
                 >
               </button>
             </div>
+            <div class="w-full flex flex-col items-center mt-6">
+              <p class="mb-3 text-white/70 text-sm">
+                ${translateText("help_modal.licenses_desc")}
+              </p>
+              <button
+                class="w-full sm:w-fit max-w-full hover:bg-white/5 px-4 sm:px-6 py-2 text-sm sm:text-xs font-bold transition-all duration-200 rounded-lg uppercase tracking-widest bg-malibu-blue/20 text-aquarius border border-malibu-blue/30 whitespace-normal break-words text-center"
+                data-help-licenses
+                @click=${() => window.showPage?.("page-licenses")}
+              >
+                ${translateText("main.licenses")}
+              </button>
+            </div>
           </section>
           <!-- Hotkeys Section -->
           <div

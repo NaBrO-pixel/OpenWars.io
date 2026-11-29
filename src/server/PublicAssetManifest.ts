@@ -17,6 +17,7 @@ const HASHED_PUBLIC_ASSET_GLOBS = [
   "icons/**/*",
   "images/**/*",
   "lang/**/*",
+  "legal/**/*",
   "maps/**/*",
   "sounds/**/*",
   "sprites/**/*",
