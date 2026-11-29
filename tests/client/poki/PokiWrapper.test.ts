@@ -12,9 +12,12 @@ import {
 // Runs the script of the page we upload to Poki (src/client/poki/PokiWrapper.html)
 // against a fake SDK, with the game frame's messages handed straight to it.
 
-const GAME = "https://openfront.io";
+// The OpenWars deployment the uploaded wrapper frames: the file ships with
+// GAME unset, and whoever uploads it fills it in, as here.
+const GAME = "https://openwars.example.com";
 const page = readFileSync("src/client/poki/PokiWrapper.html", "utf8");
-const script = /<script>([\s\S]*?)<\/script>/i.exec(page)![1];
+const unconfigured = /<script>([\s\S]*?)<\/script>/i.exec(page)![1];
+const script = unconfigured.replace('var GAME = "";', `var GAME = "${GAME}";`);
 
 type Poki = NonNullable<Window["PokiSDK"]>;
 type Handler = (event: Partial<MessageEvent>) => void;
@@ -144,5 +147,21 @@ describe("Poki wrapper page", () => {
     await fromGame("constructor");
     expect(poki.getToken).not.toHaveBeenCalled();
     expect(replies).not.toHaveBeenCalled();
+  });
+});
+
+describe("Poki wrapper page as shipped", () => {
+  // It must never frame OpenFront's site: until GAME names an OpenWars
+  // deployment it loads nothing.
+  it("refuses to load a game until GAME is set", () => {
+    expect(unconfigured).not.toContain("openfront.io");
+    const frame = document.createElement("iframe");
+    document.body.appendChild(frame);
+    expect(() =>
+      // oxlint-disable-next-line no-implied-eval -- Running the page's own script is the test.
+      new Function("f", "addEventListener", unconfigured)(frame, () => {}),
+    ).toThrow(/GAME is not set/);
+    expect(frame.getAttribute("src")).toBeNull();
+    frame.remove();
   });
 });
