@@ -259,9 +259,11 @@ export function getProprietaryDir(rootDir: string = process.cwd()): string {
   return path.join(rootDir, "proprietary");
 }
 
-// proprietary/ is © OpenFront Inc. and may only ship as part of OpenFront.
-// OpenWars replaced every one of those assets with its own in resources/, so
-// none is published. Only a file listed here would be; keep it empty.
+// proprietary/ held OpenFront Inc.'s "All Rights Reserved" assets, which may
+// only be used as part of OpenFront. OpenWars removed the directory and ships
+// its own replacements from resources/ (LICENSE-ASSETS). The directory is
+// still read if it exists, but only a file listed here would be published:
+// keep it empty.
 export const PROPRIETARY_ASSETS_IN_USE: ReadonlySet<string> = new Set<string>(
   [],
 );

@@ -189,13 +189,12 @@ Observed in the smoke test, single-player build: only `game-cdn.poki.com` and
 
 ## OpenFront's proprietary assets
 
-`proprietary/` is © OpenFront Inc. and may only be used as part of OpenFront.
-OpenWars has its own font, logos, icons, favicon, key art, music and
-game-start sound in `resources/`, so builds publish nothing from
-`proprietary/`: only files listed in `PROPRIETARY_ASSETS_IN_USE`
-(`src/server/PublicAssetManifest.ts`) would be, and it is empty.
-`tests/NoProprietaryAssets.test.ts` checks that no code refers to a
-proprietary file and that a build publishes none.
+OpenFront's `proprietary/` assets are © OpenFront Inc., "All Rights Reserved",
+and may only be used as part of OpenFront. OpenWars is not OpenFront, so the
+directory was removed from this repository. OpenWars has its own font, logos,
+icons, favicon, key art, music and game-start sound in `resources/`.
+`tests/NoProprietaryAssets.test.ts` checks that none of those files comes
+back, that nothing refers to one, and that a build publishes none.
 
 ## Known review risks (Poki requirements)
 
