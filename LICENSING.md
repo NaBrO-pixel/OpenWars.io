@@ -1,8 +1,93 @@
-# License for OpenFront.io Project
+# Licensing
 
-## Overview
+OpenWars is an independently developed modified version of
+[OpenFrontIO](https://github.com/openfrontio/OpenFrontIO). It is not an
+official OpenFront product. See [NOTICE](NOTICE) for the copyright and
+modification notice.
 
-This document provides comprehensive licensing information for the OpenFront.io project, including its evolution from MIT to GPL to AGPL licensing, asset licensing terms, and proprietary content notices.
+## At a glance
+
+| What | Licence | Where it is described |
+| --- | --- | --- |
+| Source code (OpenFrontIO's and OpenWars' changes) | GNU AGPL v3.0, with the additional terms at the end of LICENSE | [LICENSE](LICENSE) |
+| OpenFront assets in `resources/` | CC BY-SA 4.0 | [LICENSE-ASSETS](LICENSE-ASSETS) |
+| OpenWars assets in `resources/` | CC BY-SA 4.0 | [LICENSE-ASSETS](LICENSE-ASSETS) |
+| Fonts, flags, rank emblems, map data | Their own licences (SIL OFL 1.1, Wikimedia Commons, CC BY-SA, ODbL, public domain, ...) | [LICENSE-ASSETS](LICENSE-ASSETS), [CREDITS.md](CREDITS.md) |
+| npm packages OpenWars uses | MIT, ISC, Apache-2.0, BSD, ... | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
+| OpenFront's proprietary assets | All Rights Reserved: **not included in OpenWars** | [LICENSE-ASSETS](LICENSE-ASSETS) |
+
+## Source code
+
+All of OpenWars' code, including OpenWars' modifications and additions, is
+licensed under the GNU Affero General Public License, version 3 (AGPL-3.0).
+Portions are Copyright WarFront.io Team and OpenFront Inc. and contributors;
+OpenWars' modifications are Copyright (c) 2026 OpenWars contributors.
+
+LICENSE ends with additional terms under AGPL section 7, which OpenWars keeps:
+
+- the notice "© OpenFront and Contributors" stays visible in the game (it is
+  in the footer and on the loading screen);
+- OpenWars must not misrepresent its relationship to OpenFront, use
+  "OpenFront" as its title, or imply OpenFront's endorsement. The game, the
+  README and NOTICE say it is an independently developed modified version,
+  not an official OpenFront product.
+
+## Getting the source code
+
+AGPL-3.0 section 13 requires anyone who runs a modified version for users
+over a network to offer those users its complete corresponding source code.
+OpenWars does this as follows:
+
+- The game's footer has a **Source code (AGPL-3.0)** link, and the **Open
+  source licences** page (footer and Help) shows it too. It links to
+  `https://github.com/NaBrO-pixel/OpenWars.io/tree/<commit>`: the exact
+  revision the server runs, taken from its `GIT_COMMIT`. When the commit
+  isn't known, the link goes to the repository itself.
+- The licence texts (LICENSE, NOTICE, LICENSE-ASSETS, THIRD_PARTY_NOTICES.md,
+  CREDITS.md) are shipped inside the game, in `resources/legal/`, so the
+  Licences page works offline and in the Poki build.
+
+**If you run an OpenWars server:**
+
+1. Deploy only code that is pushed to a public repository. If you change the
+   code, push your version first and set the source link to your repository
+   (`SOURCE_REPOSITORY_URL` in `src/client/SourceCode.ts`).
+2. Build with the commit you deploy, so the link points at it:
+   `GIT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build` (see
+   [docs/SelfHosting.md](docs/SelfHosting.md)).
+3. Keep the footer and the Licences page.
+
+**On Poki** (`npm run build:poki`): Poki asks games not to contain outgoing
+links, and any link that remains must open through its SDK. In the Poki build
+the source address and licence links are shown as text that players can
+copy, instead of links; the licence texts themselves are inside the game. The
+build records its commit (`poki-build.json`), so the address shown is that
+exact revision.
+
+## Contributing
+
+Code contributions are licensed under AGPL-3.0, asset contributions under
+CC BY-SA 4.0 unless their licence says otherwise. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for what may be added and how it is
+checked.
+
+## Checks
+
+- `npx tsx scripts/licenses/assets.ts`: every file in `resources/` has a
+  recorded licence, and no OpenFront proprietary asset is present.
+- `npx tsx scripts/licenses/thirdParty.ts`: every npm package OpenWars uses
+  has an allowed licence, and THIRD_PARTY_NOTICES.md is up to date.
+- `tests/Licensing.test.ts` runs both, and checks that the copies in
+  `resources/legal/` match the root documents. It runs in CI with the rest of
+  the tests.
+
+This document describes how the licences apply; it is not legal advice.
+
+# OpenFront licensing history (upstream)
+
+The section below is OpenFrontIO's own licensing history, kept as OpenFront
+wrote it. It describes OpenFrontIO; OpenWars branched from it at commit
+6630a84 (22 November 2026), in Phase 5.
 
 ## Timeline
 
@@ -79,13 +164,15 @@ This document provides comprehensive licensing information for the OpenFront.io 
 - When combining code, the most restrictive compatible license applies to the combined work
 - Consult legal counsel for specific compliance questions
 
-# Asset Licensing
+## Asset licensing (upstream, superseded for OpenWars by LICENSE-ASSETS)
 
-## Repository Assets
+> For OpenWars, [LICENSE-ASSETS](LICENSE-ASSETS) is accurate: not every asset is CC BY-SA, and OpenFront's proprietary assets are not included.
+
+### Repository Assets
 
 All assets included in this repository (graphics, sounds, music, models) are licensed under Creative Commons BY-SA 4.0.
 
-## External/Proprietary Assets
+### External/Proprietary Assets
 
 **The following assets are NOT included in the open source license:**
 
@@ -103,13 +190,13 @@ These external assets are:
 - NOT licensed for use, modification, or redistribution
 - Proprietary and may not be extracted, copied, or used outside of the official OpenFront.io service
 
-## Important Legal Notice
+### Important Legal Notice
 
 Accessing, downloading, extracting, or using proprietary assets from our servers/database without explicit written permission is prohibited and may violate copyright law.
 
 The open source license (AGPL) applies ONLY to code. The CC BY-SA license applies ONLY to assets included in this repository. All other assets remain proprietary.
 
-## Contributing
+### Contributing (upstream)
 
 See CONTRIBUTING.md for current licensing requirements. All code contributions are licensed under AGPL v3 and assets under CC BY-SA 4.0.
 

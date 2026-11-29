@@ -19,8 +19,13 @@ OpenWars source code is licensed under the **GNU Affero General Public License v
 
 The original copyright notice, "© OpenFront and Contributors", is shown in the game's footer and on its loading screen.
 
-For asset licensing, see [LICENSE-ASSETS](LICENSE-ASSETS).  
-For license history, see [LICENSING.md](LICENSING.md).
+- How the licences apply, and how to get the source of a running server: [LICENSING.md](LICENSING.md)
+- Asset licences (not every asset is CC BY-SA): [LICENSE-ASSETS](LICENSE-ASSETS)
+- Third-party software: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- Credits and attributions: [CREDITS.md](CREDITS.md)
+- Contributing, including which assets may be added: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+OpenFront's proprietary assets (All Rights Reserved) are not part of OpenWars.
 
 ## 🌟 Features
 

@@ -1,4 +1,13 @@
-This work in this directory is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License.
+Unless stated otherwise, the work in this directory is licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International License.
+Assets inherited from OpenFrontIO: Copyright OpenFront Inc. and contributors.
+Assets made for OpenWars: Copyright (c) 2026 OpenWars contributors.
 
-To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/
+Exceptions keep their own licences: the fonts (SIL Open Font License 1.1, see
+fonts/*-OFL.txt), the flags (per flag, Wikimedia Commons), the FFA rank
+emblems (OFstats, CC BY-SA 4.0) and the map data sources. Each file's licence
+is listed in LICENSE-ASSETS at the root of the repository.
+
+To view a copy of the CC BY-SA 4.0 license, visit
+http://creativecommons.org/licenses/by-sa/4.0/
 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
