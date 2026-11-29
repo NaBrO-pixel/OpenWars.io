@@ -5,10 +5,12 @@
   Leaving a game reloads the game's frame; Poki can't follow an SDK through a
   reload, so the SDK stays here, inited once per session.
 
-  To upload: set GAME below (https://openfront.io for production,
-  https://poki.openfront.dev for staging), zip this one file as index.html,
-  and upload the zip as a new version in Poki for Developers. The game's build
-  doesn't include it.
+  OpenWars normally ships to Poki as the self-contained build (npm run
+  build:poki, docs/PokiWebBuild.md), which doesn't use this page. To frame a
+  hosted OpenWars deployment instead: set GAME below to that deployment's
+  address (your own OpenWars server, never openfront.io: OpenWars is not
+  OpenFront), zip this one file as index.html, and upload the zip as a new
+  version in Poki for Developers. The game's build doesn't include it.
 -->
 <html>
   <head>
@@ -38,7 +40,13 @@
       allow="fullscreen; autoplay; clipboard-write; web-share"
     ></iframe>
     <script>
-      var GAME = "https://openfront.io";
+      // Your OpenWars deployment, e.g. "https://openwars.example.com".
+      var GAME = "";
+      if (!GAME) {
+        document.body.textContent =
+          "PokiWrapper.html: set GAME to your OpenWars deployment's address.";
+        throw new Error("PokiWrapper.html: GAME is not set");
+      }
 
       // Poki's params (site_id, poki_url, the gd* invite params) go on to the
       // game, which reads the invite params itself. pokiBridge tells it to use

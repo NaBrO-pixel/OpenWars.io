@@ -91,6 +91,28 @@ export class Footer extends LitElement {
               class="hover:text-white transition-colors"
             ></a>
           </div>
+          <!-- Attribution (NOTICE): OpenWars is a modified version of
+               OpenFrontIO, under AGPL-3.0. Keep with the copyright above. -->
+          <div
+            class="text-[11px] mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 text-center opacity-80"
+            data-attribution
+          >
+            <span data-i18n="main.modified_notice"></span>
+            <a
+              href="https://github.com/openfrontio/OpenFrontIO"
+              data-i18n="main.original_project"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:text-white transition-colors"
+            ></a>
+            <a
+              href="https://github.com/NaBrO-pixel/OpenWars.io"
+              data-i18n="main.source_code"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline hover:text-white transition-colors"
+            ></a>
+          </div>
         </div>
 
         <!-- Single instance: translateText() resolves the active language via
