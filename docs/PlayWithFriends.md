@@ -33,6 +33,6 @@ Limits of this setup:
 
 ## A permanent server
 
-For a game anyone can find at any time, with Discord/Google sign-in and saved
+For a game anyone can find at any time, with Discord sign-in and saved
 progress for everyone, follow `docs/SelfHosting.md`: a free server, a free
 web address, and one `docker compose` command.
