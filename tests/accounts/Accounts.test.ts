@@ -319,6 +319,37 @@ describe("accounts service", () => {
     expect(progress.lifetimeXp).toBe(xp.breakdown.total);
   });
 
+  it("deletes an account and everything stored about it", async () => {
+    const b = new Browser();
+    await b.jwt();
+    await b.signIn("discord", "deleteme");
+    const me = await b.me();
+    const id = subOf(await b.jwt());
+    const post = await fetch(`${base}/game/gameDEL001`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": API_KEY },
+      body: wonGame("gameDEL001", id),
+    });
+    expect(post.status).toBe(200);
+    expect(me.user.discord?.username).toBe("deleteme");
+
+    // Signed-out requests can't delete anything.
+    const anon = await fetch(`${base}/users/@me`, { method: "DELETE" });
+    expect(anon.status).toBe(401);
+
+    const res = await b.fetch("/users/@me", { method: "DELETE" });
+    expect(res.status).toBe(200);
+    expect(db.userById(id)).toBeNull();
+    for (const table of ["game_xp", "player_games", "sessions"]) {
+      const row = db.db
+        .prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE user_id = ?`)
+        .get(id) as { n: number };
+      expect(row.n).toBe(0);
+    }
+    // The session is gone: the browser is a new guest now.
+    expect(subOf(await b.jwt())).not.toBe(id);
+  });
+
   it("refuses game results without the server's key", async () => {
     const res = await fetch(`${base}/game/gameCCCC03`, {
       method: "POST",

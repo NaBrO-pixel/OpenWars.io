@@ -342,6 +342,19 @@ export function createApp({ config, db, tokens, log }: AppDeps) {
     res.json(userMeResponse(user));
   });
 
+  // Deletes the signed-in account and everything stored about it (the
+  // account settings' "Delete account"; the privacy notice promises it).
+  app.delete("/users/@me", authLimiter, async (req, res) => {
+    const user = (await bearerUser(req)) ?? cookieUser(req);
+    if (user === null) {
+      res.status(401).json({ error: "not signed in" });
+      return;
+    }
+    db.deleteUser(user.id);
+    clearSessionCookie(res);
+    res.json({ ok: true });
+  });
+
   app.get("/users/@me/xp/:gameId", async (req, res) => {
     const user = await bearerUser(req);
     if (user === null) {

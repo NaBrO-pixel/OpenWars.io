@@ -151,6 +151,27 @@ export class AccountsDb {
     this.db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
   }
 
+  /**
+   * Deletes an account and everything stored about it: its progress, game
+   * results, sessions and pending sign-in links.
+   */
+  deleteUser(userId: string): void {
+    this.db.exec("BEGIN");
+    try {
+      this.db.prepare("DELETE FROM game_xp WHERE user_id = ?").run(userId);
+      this.db.prepare("DELETE FROM player_games WHERE user_id = ?").run(userId);
+      this.db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+      this.db
+        .prepare("DELETE FROM oauth_states WHERE link_user_id = ?")
+        .run(userId);
+      this.db.prepare("DELETE FROM users WHERE id = ?").run(userId);
+      this.db.exec("COMMIT");
+    } catch (e) {
+      this.db.exec("ROLLBACK");
+      throw e;
+    }
+  }
+
   // --- OAuth round trips ---------------------------------------------------
 
   saveOAuthState(
