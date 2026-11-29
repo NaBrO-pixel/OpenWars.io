@@ -1,6 +1,8 @@
 # OpenWars on one server: the game, the accounts service and Caddy (HTTPS).
 # Setup: docs/SelfHosting.md. Run from this folder:
-#   docker compose up -d --build
+#   GIT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build
+# GIT_COMMIT points the game's AGPL source-code link at the exact version
+# you run; without it the link goes to the repository.
 services:
   game:
     build:

@@ -128,8 +128,15 @@ openssl rand -hex 32
 ## 6. Start it
 
 ```bash
-cd deploy && docker compose up -d --build
+cd deploy && GIT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build
 ```
+
+`GIT_COMMIT` makes the game's **Source code (AGPL-3.0)** link point at the
+exact version you run. OpenWars is AGPL-3.0: players of your server must be
+able to get its source. If you change the code, push your version to a public
+repository first and set `SOURCE_REPOSITORY_URL` in
+`src/client/SourceCode.ts` to it (see LICENSING.md, "Getting the source
+code").
 
 The first build takes 10–20 minutes. Then open
 `https://openwars.duckdns.org`: play, and try **Sign in** → Discord or Google.
@@ -146,7 +153,7 @@ docker compose logs -f
 - **Update** to the latest version on `main`:
 
   ```bash
-  git pull && docker compose up -d --build
+  git pull && GIT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build
   ```
 
 - **Back up** progress and accounts: everything is in `deploy/data/accounts`

@@ -6,7 +6,14 @@ import {
   desktopVersion,
   isSteamShell,
 } from "../DesktopShell";
+import { gamePortal } from "../GamePortal";
 import { currentGameVersion } from "../GameVersion";
+import {
+  deployedCommit,
+  ORIGINAL_REPOSITORY_URL,
+  sourceUrlFor,
+} from "../SourceCode";
+import { translateText } from "../Utils";
 
 @customElement("page-footer")
 export class Footer extends LitElement {
@@ -98,20 +105,39 @@ export class Footer extends LitElement {
             data-attribution
           >
             <span data-i18n="main.modified_notice"></span>
-            <a
-              href="https://github.com/openfrontio/OpenFrontIO"
-              data-i18n="main.original_project"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="underline hover:text-white transition-colors"
-            ></a>
-            <a
-              href="https://github.com/NaBrO-pixel/OpenWars.io"
-              data-i18n="main.source_code"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="underline hover:text-white transition-colors"
-            ></a>
+            ${
+              gamePortal.isOnGamePortal()
+                ? nothing
+                : html`<a
+                    href=${ORIGINAL_REPOSITORY_URL}
+                    data-i18n="main.original_project"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline hover:text-white transition-colors"
+                  ></a>`
+            }
+            ${
+              gamePortal.isOnGamePortal()
+                ? html`<span class="select-all break-all"
+                    >${translateText("main.source_code")}:
+                    ${sourceUrlFor(deployedCommit())}</span
+                  >`
+                : html`<a
+                    href=${sourceUrlFor(deployedCommit())}
+                    data-i18n="main.source_code"
+                    data-source-link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline hover:text-white transition-colors"
+                  ></a>`
+            }
+            <button
+              type="button"
+              data-i18n="main.licenses"
+              data-licenses-link
+              class="underline hover:text-white transition-colors cursor-pointer"
+              @click=${() => window.showPage?.("page-licenses")}
+            ></button>
           </div>
         </div>
 
