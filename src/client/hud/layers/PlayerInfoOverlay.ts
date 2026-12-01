@@ -97,6 +97,14 @@ function distSortUnitWorld(coord: { x: number; y: number }, game: GameView) {
 
 @customElement("player-info-overlay")
 export class PlayerInfoOverlay extends LitElement implements Controller {
+  /**
+   * In the live game the card no longer follows the cursor (it got in the
+   * way of the HUD); it opens on right-click or tap, beside the radial menu.
+   * The replay viewer and scenario editor keep the hover card.
+   */
+  @property({ type: Boolean, attribute: "no-hover" })
+  noHover = false;
+
   @property({ type: Object })
   public game!: GameView;
 
@@ -258,7 +266,7 @@ export class PlayerInfoOverlay extends LitElement implements Controller {
   private onPanelLeave = () => (this.pointerOnPanel = false);
 
   private onMouseEvent(event: MouseMoveEvent) {
-    if (this.pointerOnPanel) {
+    if (this.noHover || this.pointerOnPanel) {
       return;
     }
     const now = Date.now();
