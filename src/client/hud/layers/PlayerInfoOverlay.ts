@@ -98,12 +98,11 @@ function distSortUnitWorld(coord: { x: number; y: number }, game: GameView) {
 @customElement("player-info-overlay")
 export class PlayerInfoOverlay extends LitElement implements Controller {
   /**
-   * In the live game the card no longer follows the cursor (it got in the
-   * way of the HUD); it opens on right-click or tap, beside the radial menu.
-   * The replay viewer and scenario editor keep the hover card.
+   * The live game doesn't show this card at all (it got in the way of the
+   * HUD). The replay viewer and scenario editor still use it on hover.
    */
-  @property({ type: Boolean, attribute: "no-hover" })
-  noHover = false;
+  @property({ type: Boolean })
+  off = false;
 
   @property({ type: Object })
   public game!: GameView;
@@ -266,7 +265,7 @@ export class PlayerInfoOverlay extends LitElement implements Controller {
   private onPanelLeave = () => (this.pointerOnPanel = false);
 
   private onMouseEvent(event: MouseMoveEvent) {
-    if (this.noHover || this.pointerOnPanel) {
+    if (this.pointerOnPanel) {
       return;
     }
     const now = Date.now();
@@ -286,6 +285,7 @@ export class PlayerInfoOverlay extends LitElement implements Controller {
 
   public maybeShow(x: number, y: number) {
     this.hide();
+    if (this.off) return;
     const worldCoord = this.transform.screenToWorldCoordinates(x, y);
     if (!this.game.isValidCoord(worldCoord.x, worldCoord.y)) {
       return;
@@ -1033,7 +1033,11 @@ export class PlayerInfoOverlay extends LitElement implements Controller {
 
   render() {
     // The onboarding tutorial keeps the screen to its own guide.
-    if (!this._isActive || this.game.config().gameConfig().tutorial === true) {
+    if (
+      this.off ||
+      !this._isActive ||
+      this.game.config().gameConfig().tutorial === true
+    ) {
       return html``;
     }
 

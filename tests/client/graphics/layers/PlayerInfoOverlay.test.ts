@@ -205,8 +205,8 @@ describe("PlayerInfoOverlay", () => {
     expect(flatten(overlay.render())).not.toContain("Bob");
   });
 
-  it("ignores the cursor with no-hover but still opens on right-click", () => {
-    overlay.noHover = true;
+  it("shows nothing when off, on hover or right-click", () => {
+    overlay.off = true;
     overlay.game = makeGame({
       isFriendly: () => false,
       isAlliedWith: () => false,
@@ -215,10 +215,8 @@ describe("PlayerInfoOverlay", () => {
 
     overlay["lastMouseUpdate"] = 0;
     overlay["onMouseEvent"]({ x: 10, y: 10 } as never);
-    expect(flatten(overlay.render())).toContain("opacity-0 invisible");
-
     overlay.maybeShow(10, 10);
-    expect(flatten(overlay.render())).toContain("opacity-100 visible");
+    expect(flatten(overlay.render())).not.toContain("Bob");
   });
 
   it("keeps its target while the pointer is on the panel", () => {
