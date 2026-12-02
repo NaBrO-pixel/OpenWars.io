@@ -101,6 +101,16 @@ export async function renderHtmlContent(
       ServerEnv.faroCollectorUrl() === undefined
         ? undefined
         : JSON.stringify(ServerEnv.faroCollectorUrl()),
+    // Same shape again: the AdSense publisher id for H5 Games Ads, and whether
+    // to ask for test ads. Both lines drop out when no id is set.
+    adsenseClient:
+      ServerEnv.adsenseClient() === undefined
+        ? undefined
+        : JSON.stringify(ServerEnv.adsenseClient()),
+    adsenseTest:
+      ServerEnv.adsenseClient() !== undefined && ServerEnv.adsenseTest()
+        ? "true"
+        : undefined,
     manifestHref: buildAssetUrl("manifest.json", assetManifest, cdnBase),
     faviconHref: buildAssetUrl(
       "images/OpenWarsFavicon.svg",

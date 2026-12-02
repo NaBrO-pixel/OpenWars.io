@@ -33,6 +33,11 @@ declare global {
       // Environment-scoped and optional like stripePublishableKey: the
       // Grafana Faro collector URL. Absent keeps client telemetry off.
       faroCollectorUrl?: string;
+      // Environment-scoped and optional: the AdSense publisher id for H5
+      // Games Ads (src/client/H5Ads.ts), and whether to request test ads.
+      // Absent keeps ads off.
+      adsenseClient?: string;
+      adsenseTest?: boolean;
       // The rendering server's own id. Absent on a static page, which no
       // server rendered; ClientEnv.instanceId() then answers "".
       instanceId?: string;

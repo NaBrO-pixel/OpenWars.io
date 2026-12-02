@@ -172,6 +172,9 @@ export class ClientEnv {
       stripePublishableKey: bc.stripePublishableKey,
       // Optional: absent keeps client telemetry off (see Telemetry.ts).
       faroCollectorUrl: bc.faroCollectorUrl,
+      // Optional: absent keeps H5 Games Ads off (see H5Ads.ts).
+      adsenseClient: bc.adsenseClient,
+      adsenseTest: bc.adsenseTest === true,
       // Absent on a static page: only a server that renders the page knows
       // its own instance id. Empty means "none", and callers send it only
       // when it is there (the API ignores it either way).
@@ -197,6 +200,12 @@ export class ClientEnv {
   }
   static faroCollectorUrl(): string | undefined {
     return ClientEnv.get().faroCollectorUrl;
+  }
+  static adsenseClient(): string | undefined {
+    return ClientEnv.get().adsenseClient;
+  }
+  static adsenseTest(): boolean {
+    return ClientEnv.get().adsenseTest === true;
   }
   // Worker count of the server this page talks to: the server the API's list
   // picked, else the own cluster entry when the map was injected, else the
@@ -681,6 +690,9 @@ export interface ClientEnvValues {
   stripePublishableKey?: string;
   // Optional: absent keeps client telemetry off (Telemetry.ts).
   faroCollectorUrl?: string;
+  // Optional: absent keeps H5 Games Ads off (H5Ads.ts).
+  adsenseClient?: string;
+  adsenseTest?: boolean;
   // "" on a static page, which no server rendered.
   instanceId: string;
   gitCommit: string;

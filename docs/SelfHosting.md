@@ -159,6 +159,8 @@ docker compose logs -f
   up" page. Guests still keep progress.
 - Turnstile (Cloudflare's bot check on joins) is off unless you set
   `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
+- Ads (Google AdSense H5 Games Ads) are off unless you set `ADSENSE_CLIENT`.
+  See [AdSense.md](AdSense.md).
 - XP rules follow the original game: a played game, minutes alive, placement
   and wins. Solo games pay a quarter, private lobbies half (with 4+ players).
 - Not included yet: friends, clans, leaderboards, the store, custom

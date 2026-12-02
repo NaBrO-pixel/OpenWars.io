@@ -253,6 +253,37 @@ describe("RenderHtml faroCollectorUrl injection", () => {
   });
 });
 
+describe("RenderHtml AdSense injection", () => {
+  beforeEach(() => {
+    stubIdentity();
+    vi.stubEnv("TURNSTILE_SITE_KEY", "test-key");
+    vi.stubEnv("GIT_COMMIT", "abc");
+    vi.stubEnv("DOMAIN", "openfront.io");
+    vi.stubEnv("SUBDOMAIN", "blue");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    clearAppShellContentCache();
+  });
+
+  test("carries the publisher id, without test mode by default", async () => {
+    vi.stubEnv("ADSENSE_CLIENT", "ca-pub-1234567890123456");
+    vi.stubEnv("ADSENSE_TEST", "");
+    const config = bootstrapConfig(await renderHtmlContent(REAL_TEMPLATE));
+    expect(config.adsenseClient).toBe("ca-pub-1234567890123456");
+    expect(config).not.toHaveProperty("adsenseTest");
+  });
+
+  test("omits both lines when no id is configured, even with test on", async () => {
+    vi.stubEnv("ADSENSE_CLIENT", "");
+    vi.stubEnv("ADSENSE_TEST", "on");
+    const html = await renderHtmlContent(REAL_TEMPLATE);
+    expect(html).not.toContain("adsenseClient");
+    expect(html).not.toContain("adsenseTest");
+  });
+});
+
 // The real template, not a fixture. Everything above renders a one-line stub,
 // which is the right scope for those tests but cannot catch the thing this
 // file most needs to catch: that the guarded BOOTSTRAP_CONFIG block in
@@ -279,6 +310,8 @@ describe("RenderHtml environment-only render", () => {
     vi.stubEnv("GIT_COMMIT", "abc");
     vi.stubEnv("STRIPE_PUBLISHABLE_KEY", "pk_test_abc");
     vi.stubEnv("FARO_COLLECTOR_URL", "https://faro.example/collect/k");
+    vi.stubEnv("ADSENSE_CLIENT", "ca-pub-1234567890123456");
+    vi.stubEnv("ADSENSE_TEST", "on");
   });
 
   afterEach(() => {
@@ -316,6 +349,8 @@ describe("RenderHtml environment-only render", () => {
     // it is how a page served by the static Worker still gets a key.
     ["stripePublishableKey"],
     ["faroCollectorUrl"],
+    ["adsenseClient"],
+    ["adsenseTest"],
     ["cdnBase"],
     ["assetManifest"],
   ])("keeps the build/environment value %s", async (field) => {
@@ -361,6 +396,8 @@ describe("RenderHtml environment-only render", () => {
         '        jwtAudience: "openfront.io",',
         '        stripePublishableKey: "pk_test_abc",',
         '        faroCollectorUrl: "https://faro.example/collect/k",',
+        '        adsenseClient: "ca-pub-1234567890123456",',
+        "        adsenseTest: true,",
         '        instanceId: "i-1",',
         '        serverHost: "blue.openfront.io",',
         '        siteHost: "openfront.io",',

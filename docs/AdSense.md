@@ -1,0 +1,68 @@
+# Ads: Google AdSense H5 Games Ads
+
+OpenWars can show ads from Google AdSense's
+[H5 Games Ads](https://support.google.com/adsense/answer/9959170) (the Ad
+Placement API) on your own website. Ads are **off** unless you set
+`ADSENSE_CLIENT`.
+
+## Where ads show
+
+Only at breaks between games, never during play (a multiplayer game keeps
+running under an ad, so one mid-game would cost the player their nation):
+
+- when a solo game is started, before it loads;
+- when a player leaves a game with the in-game exit button.
+
+Both use the `next` placement type. Google decides whether each break
+actually shows an ad; the page asks for at most one every two minutes
+(`data-ad-frequency-hint="120s"`). Game sound is muted while an ad plays.
+
+No ads are loaded on game portals (Poki, CrazyGames, VIVERSE, which run their
+own) or in the desktop/Android app. With an ad blocker, breaks are skipped.
+
+The code is in `src/client/H5Ads.ts`, called through `src/client/GamePortal.ts`
+(`maybeInit` loads the script, `requestMidgameAd` asks for a break).
+
+## Setting it up
+
+These steps happen in your Google account; nothing in this repository can do
+them for you.
+
+1. **Get an AdSense account** at <https://adsense.google.com> and add your
+   site (your `DOMAIN`). Google reviews the site before it serves ads; the
+   site has to be live and reachable.
+2. **Apply for H5 Games Ads.** It is a separate programme inside AdSense:
+   apply through the form linked from the
+   [H5 Games Ads help page](https://support.google.com/adsense/answer/9959170)
+   and wait for approval.
+3. **Copy your publisher id** (AdSense → Account → Account information, the
+   `pub-` number) and put it in `deploy/.env` with the `ca-` prefix:
+
+   ```
+   ADSENSE_CLIENT=ca-pub-1234567890123456
+   ```
+
+   Restart: `docker compose up -d`. The server refuses to start with a
+   malformed id.
+
+4. **ads.txt.** With `ADSENSE_CLIENT` set, the game serves
+   `https://<DOMAIN>/ads.txt` containing your account line. AdSense checks it
+   (Sites → your site); it can take a few days to show as found.
+5. **Consent (EEA, UK, Switzerland).** Google requires a certified consent
+   message for visitors there. In AdSense go to **Privacy & messaging** and
+   publish the **European regulations** message for your site; AdSense shows
+   it through the same script, so no code change is needed. Do the same for
+   the US state regulations message if you want it.
+6. **Privacy policy.** `resources/public/privacy-policy.html` has an
+   advertising section describing Google's use of cookies. Read it and make
+   sure it matches what you have enabled; it has not been reviewed by a
+   lawyer.
+
+## Testing
+
+Set `ADSENSE_TEST=on` to ask Google for test ads only (the
+`data-adbreak-test` attribute), then start a solo game or leave one. Remove it
+before going live: test mode earns nothing.
+
+With `npm run dev`, set `ADSENSE_CLIENT` in the environment; Google only fills
+ads on the domain added in your AdSense account.

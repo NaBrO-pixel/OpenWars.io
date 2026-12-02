@@ -290,3 +290,35 @@ describe("ServerEnv.jwkPublicKey", () => {
     );
   });
 });
+
+describe("ServerEnv.adsenseClient", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  test("is undefined when unset", () => {
+    vi.stubEnv("ADSENSE_CLIENT", "");
+    expect(ServerEnv.adsenseClient()).toBeUndefined();
+  });
+
+  test("returns a well-formed id, trimmed", () => {
+    vi.stubEnv("ADSENSE_CLIENT", " ca-pub-1234567890123456 ");
+    expect(ServerEnv.adsenseClient()).toBe("ca-pub-1234567890123456");
+  });
+
+  test.each([
+    ["pub-1234567890123456"],
+    ["ca-pub-123"],
+    ["ca-pub-12345678901234567"],
+  ])("throws on the malformed id %s", (id) => {
+    vi.stubEnv("ADSENSE_CLIENT", id);
+    expect(() => ServerEnv.adsenseClient()).toThrow(/Invalid ADSENSE_CLIENT/);
+  });
+
+  test("test mode only with ADSENSE_TEST=on", () => {
+    vi.stubEnv("ADSENSE_TEST", "on");
+    expect(ServerEnv.adsenseTest()).toBe(true);
+    vi.stubEnv("ADSENSE_TEST", "1");
+    expect(ServerEnv.adsenseTest()).toBe(false);
+  });
+});

@@ -85,6 +85,25 @@ export class ServerEnv {
     if (!v) return undefined;
     return v;
   }
+  // Optional: the AdSense publisher id ("ca-pub-" and 16 digits) for H5 Games
+  // Ads (src/client/H5Ads.ts, docs/AdSense.md). Public, like the Stripe key.
+  // Absent keeps ads off and /ads.txt a 404. A malformed id is a deploy
+  // mistake, so it throws rather than serving ads for nobody.
+  static adsenseClient(): string | undefined {
+    const v = process.env.ADSENSE_CLIENT?.trim();
+    if (!v) return undefined;
+    if (!/^ca-pub-\d{16}$/.test(v)) {
+      throw new Error(
+        `Invalid ADSENSE_CLIENT: ${JSON.stringify(v)} (expected ca-pub- and 16 digits)`,
+      );
+    }
+    return v;
+  }
+  // ADSENSE_TEST=on asks Google for test ads only (H5 Games Ads'
+  // data-adbreak-test), for checking placements before real traffic.
+  static adsenseTest(): boolean {
+    return process.env.ADSENSE_TEST === "on";
+  }
   static jwtAudience(): string {
     const v = process.env.DOMAIN;
     if (!v) {

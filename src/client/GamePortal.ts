@@ -1,4 +1,5 @@
 import { crazyGamesSDK } from "./CrazyGamesSDK";
+import { h5Ads } from "./H5Ads";
 import { pokiSDK } from "./poki/PokiSDK";
 import { viverseSDK } from "./ViverseSDK";
 
@@ -36,7 +37,16 @@ export const gamePortal = {
     return null;
   },
   isOnGamePortal: (): boolean => active() !== null,
-  maybeInit: async (): Promise<void> => active()?.maybeInit(),
+  // Off a portal, this loads AdSense H5 Games Ads instead (when the
+  // deployment configures it; see H5Ads.ts).
+  maybeInit: async (): Promise<void> => {
+    const portal = active();
+    if (portal === null) {
+      h5Ads.init(false);
+      return;
+    }
+    return portal.maybeInit();
+  },
   getUsername: async (): Promise<string | null> =>
     (await active()?.getUsername()) ?? null,
   getUserToken: async (): Promise<string | null> =>
@@ -64,5 +74,11 @@ export const gamePortal = {
     (await active()?.createInviteLink(gameId)) ?? null,
   getInviteGameId: async (): Promise<string | null> =>
     (await active()?.getInviteGameId()) ?? null,
-  requestMidgameAd: async (): Promise<void> => active()?.requestMidgameAd(),
+  // The ad at a break between games: the portal's, or off a portal an H5
+  // Games Ads break (which resolves at once when ads are off).
+  requestMidgameAd: async (): Promise<void> => {
+    const portal = active();
+    if (portal === null) return h5Ads.adBreak("next", "between_games");
+    return portal.requestMidgameAd();
+  },
 };

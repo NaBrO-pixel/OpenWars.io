@@ -6,6 +6,7 @@ import rateLimit from "express-rate-limit";
 import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { adsTxt } from "./AdsTxt";
 import {
   applyCheckinState,
   CHECKIN_INTERVAL_MS,
@@ -96,6 +97,19 @@ app.get("/desktop/release.json", async (_req, res) => {
     log.error("Error building desktop release descriptor:", error);
     res.status(500).json({ error: "unavailable" });
   }
+});
+
+// ads.txt for AdSense (docs/AdSense.md), built from ADSENSE_CLIENT so it
+// always names the account the page loads ads for. Without an id there are
+// no ads and no file.
+app.get("/ads.txt", (_req, res) => {
+  const client = ServerEnv.adsenseClient();
+  if (client === undefined) {
+    res.status(404).type("text/plain").send("Not found");
+    return;
+  }
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.type("text/plain").send(adsTxt(client));
 });
 
 app.use(
