@@ -42,4 +42,16 @@ if (typeof globalThis.localStorage === "undefined") {
   });
 }
 
+// Render passes tell a shared texture from raw bytes with
+// `instanceof WebGLTexture` (e.g. RailroadPass's terrain input), which throws
+// a ReferenceError where the class does not exist. Node has no WebGL, so an
+// empty class stands in: nothing the benchmarks pass is an instance of it, and
+// they take the raw-bytes path as before.
+if (typeof globalThis.WebGLTexture === "undefined") {
+  Object.defineProperty(globalThis, "WebGLTexture", {
+    configurable: true,
+    value: class WebGLTexture {},
+  });
+}
+
 export {};
