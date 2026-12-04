@@ -301,6 +301,11 @@ describe("ServerEnv.adsenseClient", () => {
     expect(ServerEnv.adsenseClient()).toBeUndefined();
   });
 
+  test("is undefined when turned off", () => {
+    vi.stubEnv("ADSENSE_CLIENT", "off");
+    expect(ServerEnv.adsenseClient()).toBeUndefined();
+  });
+
   test("returns a well-formed id, trimmed", () => {
     vi.stubEnv("ADSENSE_CLIENT", " ca-pub-1234567890123456 ");
     expect(ServerEnv.adsenseClient()).toBe("ca-pub-1234567890123456");

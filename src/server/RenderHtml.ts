@@ -107,6 +107,10 @@ export async function renderHtmlContent(
       ServerEnv.adsenseClient() === undefined
         ? undefined
         : JSON.stringify(ServerEnv.adsenseClient()),
+    // Raw for the <meta name="google-adsense-account"> tag in <head>, which
+    // AdSense reads to verify the site. Safe unquoted: adsenseClient() only
+    // returns ids matching ca-pub-<16 digits>.
+    adsenseClientRaw: ServerEnv.adsenseClient(),
     adsenseTest:
       ServerEnv.adsenseClient() !== undefined && ServerEnv.adsenseTest()
         ? "true"

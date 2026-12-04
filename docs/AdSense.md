@@ -2,8 +2,9 @@
 
 OpenWars can show ads from Google AdSense's
 [H5 Games Ads](https://support.google.com/adsense/answer/9959170) (the Ad
-Placement API) on your own website. Ads are **off** unless you set
-`ADSENSE_CLIENT`.
+Placement API) on your own website, configured by `ADSENSE_CLIENT`. The
+Docker deployment (`deploy/`) sets it to OpenWars' publisher id by default;
+`npm run dev` and any server started without it show no ads.
 
 ## Where ads show
 
@@ -35,15 +36,13 @@ them for you.
    apply through the form linked from the
    [H5 Games Ads help page](https://support.google.com/adsense/answer/9959170)
    and wait for approval.
-3. **Copy your publisher id** (AdSense → Account → Account information, the
-   `pub-` number) and put it in `deploy/.env` with the `ca-` prefix:
-
-   ```
-   ADSENSE_CLIENT=ca-pub-1234567890123456
-   ```
-
-   Restart: `docker compose up -d`. The server refuses to start with a
-   malformed id.
+3. **Publisher id.** OpenWars' id, `ca-pub-1605732369448469`, is the default in
+   `deploy/docker-compose.yml` and `deploy/env.example`. To use another
+   account, set `ADSENSE_CLIENT` in `deploy/.env`; `ADSENSE_CLIENT=off` turns
+   ads off. Restart: `docker compose up -d`. The server refuses to start with
+   a malformed id. With an id set, every page carries
+   `<meta name="google-adsense-account" content="ca-pub-…">` in its head,
+   which AdSense accepts for site verification.
 
 4. **ads.txt.** With `ADSENSE_CLIENT` set, the game serves
    `https://<DOMAIN>/ads.txt` containing your account line. AdSense checks it

@@ -157,6 +157,13 @@
       content="Conquer the world in this multiplayer battle royale! Expand your nation, eliminate opponents, and dominate the map in this fast-paced IO game."
     />
 
+    <!-- AdSense site verification, when the deployment sets ADSENSE_CLIENT.
+         The ad script itself is loaded by src/client/H5Ads.ts, which skips
+         game portals and app shells. -->
+    <% if (typeof adsenseClientRaw !== "undefined" && adsenseClientRaw) { %>
+    <meta name="google-adsense-account" content="<%- adsenseClientRaw %>" />
+    <% } %>
+
     <!-- Open Graph -->
     <meta property="og:title" content="OpenWars - Battle Royale" />
     <meta

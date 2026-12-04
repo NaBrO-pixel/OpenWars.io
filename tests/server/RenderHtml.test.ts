@@ -275,12 +275,22 @@ describe("RenderHtml AdSense injection", () => {
     expect(config).not.toHaveProperty("adsenseTest");
   });
 
+  test("puts the site verification meta tag in the head", async () => {
+    vi.stubEnv("ADSENSE_CLIENT", "ca-pub-1605732369448469");
+    const html = await renderHtmlContent(REAL_TEMPLATE);
+    const head = html.slice(0, html.indexOf("</head>"));
+    expect(head).toContain(
+      '<meta name="google-adsense-account" content="ca-pub-1605732369448469" />',
+    );
+  });
+
   test("omits both lines when no id is configured, even with test on", async () => {
     vi.stubEnv("ADSENSE_CLIENT", "");
     vi.stubEnv("ADSENSE_TEST", "on");
     const html = await renderHtmlContent(REAL_TEMPLATE);
     expect(html).not.toContain("adsenseClient");
     expect(html).not.toContain("adsenseTest");
+    expect(html).not.toContain("google-adsense-account");
   });
 });
 

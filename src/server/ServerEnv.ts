@@ -91,7 +91,7 @@ export class ServerEnv {
   // mistake, so it throws rather than serving ads for nobody.
   static adsenseClient(): string | undefined {
     const v = process.env.ADSENSE_CLIENT?.trim();
-    if (!v) return undefined;
+    if (!v || v === "off") return undefined;
     if (!/^ca-pub-\d{16}$/.test(v)) {
       throw new Error(
         `Invalid ADSENSE_CLIENT: ${JSON.stringify(v)} (expected ca-pub- and 16 digits)`,

@@ -21,7 +21,8 @@ services:
       ADMIN_BOT_API_KEY: ${ADMIN_BOT_API_KEY:-}
       TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
       # Google AdSense H5 Games Ads (docs/AdSense.md). Empty: no ads.
-      ADSENSE_CLIENT: ${ADSENSE_CLIENT:-}
+      # OpenWars' own publisher id by default; set ADSENSE_CLIENT=off for none.
+      ADSENSE_CLIENT: ${ADSENSE_CLIENT:-ca-pub-1605732369448469}
       ADSENSE_TEST: ${ADSENSE_TEST:-}
       # Talk to the accounts container directly, not through the internet.
       ACCOUNTS_INTERNAL_URL: http://accounts:8787
