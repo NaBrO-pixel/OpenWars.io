@@ -119,4 +119,45 @@ describe("h5Ads", () => {
     vi.advanceTimersByTime(AD_BREAK_DEADLINE_MS);
     await expect(pending).resolves.toBeUndefined();
   });
+
+  describe("with the script tag already in index.html", () => {
+    const addTag = () => {
+      const tag = document.createElement("script");
+      tag.async = true;
+      tag.src =
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1605732369448469";
+      document.head.appendChild(tag);
+      return tag;
+    };
+
+    it("uses that tag instead of adding a second one, and its publisher", () => {
+      configure();
+      const tag = addTag();
+      expect(h5Ads.enabled(false)).toBe(true);
+      h5Ads.init(false);
+      expect(adScripts()).toHaveLength(1);
+      tag.dispatchEvent(new Event("load"));
+      const calls: unknown[] = [];
+      window.adBreak = (o) => calls.push(o);
+      void h5Ads.adBreak("next", "between_games");
+      expect(calls).toHaveLength(1);
+    });
+
+    it("is ready at once when the script loaded before the game code", () => {
+      configure();
+      addTag();
+      window.adsbygoogle = Object.assign([], { loaded: true });
+      h5Ads.init(false);
+      const calls: unknown[] = [];
+      window.adBreak = (o) => calls.push(o);
+      void h5Ads.adBreak("next", "between_games");
+      expect(calls).toHaveLength(1);
+    });
+
+    it("asks for no breaks on a game portal", () => {
+      configure();
+      addTag();
+      expect(h5Ads.enabled(true)).toBe(false);
+    });
+  });
 });

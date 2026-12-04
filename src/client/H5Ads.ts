@@ -6,7 +6,8 @@ import { isDesktopShell } from "./DesktopShell";
  * Google AdSense H5 Games Ads (the Ad Placement API), on the open web only.
  * docs/AdSense.md covers the account side.
  *
- * Off unless the deployment sets ADSENSE_CLIENT, and never inside a game
+ * Off unless the page names a publisher (index.html's script tag, or the
+ * deployment's ADSENSE_CLIENT), and never inside a game
  * portal (they run their own ads and allow no others) or a native app shell.
  * Ads only play at breaks between games, never during play: a multiplayer
  * game keeps running while an ad covers it, so an ad mid-game would cost the
@@ -66,13 +67,39 @@ type State = "off" | "loading" | "ready" | "failed";
 
 let state: State = "off";
 
+/**
+ * Tracks the script's load. Once loaded, adsbygoogle.js swaps the queue
+ * array for its own object with `loaded: true`, which is how a script that
+ * finished before this module ran is recognised.
+ */
+function watchExisting(script: HTMLScriptElement): void {
+  const queue = window.adsbygoogle as { loaded?: boolean } | undefined;
+  if (queue?.loaded === true) {
+    state = "ready";
+    return;
+  }
+  script.addEventListener("load", () => {
+    state = "ready";
+  });
+  script.addEventListener("error", () => {
+    // Blocked (an ad blocker) or offline: breaks resolve immediately.
+    state = "failed";
+  });
+}
+
 function configuredClient(): string | undefined {
   try {
-    return ClientEnv.adsenseClient();
+    const fromEnv = ClientEnv.adsenseClient();
+    if (fromEnv !== undefined) return fromEnv;
   } catch {
-    // No BOOTSTRAP_CONFIG (tests, a broken page): no ads.
-    return undefined;
+    // No BOOTSTRAP_CONFIG (tests, a broken page): fall through to the tag.
   }
+  // The script tag index.html carries names the publisher in its URL.
+  const tag = document.head.querySelector<HTMLScriptElement>(
+    `script[src^="${SCRIPT_SRC}"]`,
+  );
+  if (tag === null) return undefined;
+  return new URL(tag.src).searchParams.get("client") ?? undefined;
 }
 
 function testMode(): boolean {
@@ -109,21 +136,24 @@ export const h5Ads = {
       window.adsbygoogle!.push(o);
     };
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `${SCRIPT_SRC}?client=${encodeURIComponent(client)}`;
-    script.crossOrigin = "anonymous";
-    script.setAttribute("data-ad-client", client);
-    script.setAttribute("data-ad-frequency-hint", FREQUENCY_HINT);
-    if (testMode()) script.setAttribute("data-adbreak-test", "on");
-    script.onload = () => {
-      state = "ready";
-    };
-    script.onerror = () => {
-      // Blocked (an ad blocker) or offline: breaks resolve immediately.
-      state = "failed";
-    };
-    document.head.appendChild(script);
+    // index.html carries the script tag itself; inject one only for a page
+    // without it.
+    const existing = document.head.querySelector<HTMLScriptElement>(
+      `script[src^="${SCRIPT_SRC}"]`,
+    );
+    if (existing !== null) {
+      watchExisting(existing);
+    } else {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `${SCRIPT_SRC}?client=${encodeURIComponent(client)}`;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-ad-client", client);
+      script.setAttribute("data-ad-frequency-hint", FREQUENCY_HINT);
+      if (testMode()) script.setAttribute("data-adbreak-test", "on");
+      watchExisting(script);
+      document.head.appendChild(script);
+    }
 
     window.adConfig({ preloadAdBreaks: "on", sound: "on" });
   },

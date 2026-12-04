@@ -157,12 +157,20 @@
       content="Conquer the world in this multiplayer battle royale! Expand your nation, eliminate opponents, and dominate the map in this fast-paced IO game."
     />
 
-    <!-- AdSense site verification, when the deployment sets ADSENSE_CLIENT.
-         The ad script itself is loaded by src/client/H5Ads.ts, which skips
-         game portals and app shells. -->
+    <!-- AdSense site verification, when the deployment sets ADSENSE_CLIENT. -->
     <% if (typeof adsenseClientRaw !== "undefined" && adsenseClientRaw) { %>
     <meta name="google-adsense-account" content="<%- adsenseClientRaw %>" />
     <% } %>
+
+    <!-- Google AdSense (H5 Games Ads). Loaded on every page of this build;
+         src/client/H5Ads.ts asks it for ads only between games. The
+         frequency hint caps ads at one every two minutes. -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1605732369448469"
+      crossorigin="anonymous"
+      data-ad-frequency-hint="120s"
+    ></script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="OpenWars - Battle Royale" />

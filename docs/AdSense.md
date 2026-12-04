@@ -18,11 +18,16 @@ Both use the `next` placement type. Google decides whether each break
 actually shows an ad; the page asks for at most one every two minutes
 (`data-ad-frequency-hint="120s"`). Game sound is muted while an ad plays.
 
-No ads are loaded on game portals (Poki, CrazyGames, VIVERSE, which run their
-own) or in the desktop/Android app. With an ad blocker, breaks are skipped.
+The AdSense script tag (`ca-pub-1605732369448469`) is written directly in the
+`<head>` of `index.html`, so every page of this build loads it. Ad breaks
+are never requested on game portals (CrazyGames, VIVERSE, which run their
+own ads) or in the desktop/Android app, but the script itself still loads
+there. Builds for Poki live on the `Poki` branch, without it. With an ad
+blocker, breaks are skipped.
 
 The code is in `src/client/H5Ads.ts`, called through `src/client/GamePortal.ts`
-(`maybeInit` loads the script, `requestMidgameAd` asks for a break).
+(`maybeInit` sets up the Ad Placement API on the script tag, adding the tag
+only to a page without one; `requestMidgameAd` asks for a break).
 
 ## Setting it up
 
