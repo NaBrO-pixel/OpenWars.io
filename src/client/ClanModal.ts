@@ -716,7 +716,7 @@ export class ClanModal extends BaseModal {
   private renderMapPage() {
     return html`<div
       data-clan-map-page
-      class="fixed inset-0 z-[9999] bg-[#3c3c3c]"
+      class="fixed inset-0 z-[9999] bg-[#0b1830]"
     >
       <clan-map-view full class="block w-full h-full"></clan-map-view>
       <button

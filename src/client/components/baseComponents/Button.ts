@@ -30,6 +30,16 @@ export class OButton extends LitElement {
     "outline-none text-center whitespace-normal break-words leading-tight overflow-hidden relative " +
     "disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:opacity-70";
 
+  /**
+   * OpenWars buttons have angled corners (top-left, bottom-right) instead of
+   * rounded ones. Icon-only and extra-small buttons stay rounded: the cut
+   * would eat most of a small square.
+   */
+  private shapeClasses(): string {
+    if (this.iconPosition === "only" || this.size === "xs") return "";
+    return this.size === "lg" ? "ow-chamfer-lg" : "ow-chamfer";
+  }
+
   private variantClasses(): string {
     switch (this.variant) {
       case "primary":
@@ -91,7 +101,7 @@ export class OButton extends LitElement {
         : translateText(this.translationKey);
     const iconOnly = this.iconPosition === "only";
     const casing = this.uppercase ? "uppercase" : "normal-case";
-    const classes = `${this.BASE} ${casing} ${this.variantClasses()} ${this.sizeClasses()} ${this.widthClasses()}`;
+    const classes = `${this.BASE} ${casing} ${this.variantClasses()} ${this.sizeClasses()} ${this.widthClasses()} ${this.shapeClasses()}`;
 
     return html`
       <button

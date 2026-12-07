@@ -100,14 +100,14 @@ export class ClanMapView extends LitElement {
         title=${translateText("clan_modal.map_frame_title")}
         allow="fullscreen"
         allowfullscreen
-        class="block w-full h-full border-0 bg-[#3c3c3c]"
+        class="block w-full h-full border-0 bg-[#0b1830]"
       ></iframe>
       ${
         this.loading
           ? html`<div
               role="status"
               aria-label=${translateText("clan_modal.map_loading")}
-              class="absolute inset-0 flex items-center justify-center bg-[#3c3c3c]"
+              class="absolute inset-0 flex items-center justify-center bg-[#0b1830]"
             >
               <div
                 class="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin"
