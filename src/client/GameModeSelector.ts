@@ -1004,26 +1004,29 @@ export class GameModeSelector extends LitElement {
         this.backendOutage,
       );
     const disabled = !this.inputValid || this.inLobby;
+    // The button has OpenWars' angled corners (a clip-path), so the badge
+    // that overhangs its corner sits beside it in a wrapper, not inside.
     return html`
-      <button
-        @click=${onClick}
-        ?disabled=${disabled}
-        aria-disabled=${blocked || this.inLobby}
-        class="relative flex items-center justify-center w-full h-full rounded-lg ${bgClass} transition-all duration-200 text-sm lg:text-base font-medium text-white uppercase tracking-wider text-center ${
-          disabled ? DISABLED : blocked ? "opacity-50 cursor-not-allowed" : ""
-        }"
-      >
-        ${title}
+      <div class="relative w-full h-full">
+        <button
+          @click=${onClick}
+          ?disabled=${disabled}
+          aria-disabled=${blocked || this.inLobby}
+          class="relative flex items-center justify-center w-full h-full ow-chamfer ${bgClass} transition-all duration-200 text-sm lg:text-base font-medium text-white uppercase tracking-wider text-center ${
+            disabled ? DISABLED : blocked ? "opacity-50 cursor-not-allowed" : ""
+          }"
+        >
+          ${title} ${adornment}
+        </button>
         ${
           badge
             ? html`<span
-                class="absolute -top-2 -right-2 min-w-[1.375rem] h-[1.375rem] px-1.5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold tracking-normal"
+                class="pointer-events-none absolute -top-2 -right-2 min-w-[1.375rem] h-[1.375rem] px-1.5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold tracking-normal"
                 >${badge}</span
               >`
             : nothing
         }
-        ${adornment}
-      </button>
+      </div>
     `;
   }
 
